@@ -1,66 +1,42 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>复古 Win95 — Retro Windows 95</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'MS Sans Serif', 'Segoe UI', 'Inter', sans-serif; background: #008080; color: #000; font-size: 12px; min-height: 100vh; }
-.desktop { padding: 1rem; min-height: 100vh; }
-.back { display: inline-flex; align-items: center; gap: 0.25rem; text-decoration: none; color: #000; font-size: 11px; padding: 0.25rem 0.5rem; margin-bottom: 1rem; border-top: 2px solid #fff; border-left: 2px solid #fff; border-bottom: 2px solid #808080; border-right: 2px solid #808080; background: #c0c0c0; outline: 1px dotted #000; outline-offset: -4px; }
-.window { max-width: 1200px; margin: 0 auto; border-top: 2px solid #dfdfdf; border-left: 2px solid #dfdfdf; border-bottom: 2px solid #000; border-right: 2px solid #000; box-shadow: inset 1px 1px 0 #fff, 1px 1px 0 #808080; background: #c0c0c0; }
-.title-bar { background: linear-gradient(90deg, #000080, #1084d0); color: white; padding: 3px 4px; display: flex; align-items: center; justify-content: space-between; font-weight: bold; font-size: 12px; }
-.title-bar .ctrl { display: flex; gap: 2px; }
-.title-bar .ctrl button { width: 18px; height: 18px; border-top: 2px solid #fff; border-left: 2px solid #fff; border-bottom: 2px solid #808080; border-right: 2px solid #808080; background: #c0c0c0; font-size: 10px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
-.menu { padding: 3px 6px; border-bottom: 1px solid #808080; display: flex; gap: 1rem; font-size: 12px; }
-.body { padding: 1rem; }
-.label { font-size: 11px; color: #000080; margin-bottom: 0.5rem; font-weight: bold; }
-h1 { font-size: 20px; color: #000; margin-bottom: 0.3rem; }
-.sub { font-size: 11px; color: #555; margin-bottom: 1.5rem; font-style: italic; }
-.toolbar { display: flex; gap: 4px; margin-bottom: 1.5rem; flex-wrap: wrap; }
-.tb-btn { padding: 4px 10px; border-top: 2px solid #fff; border-left: 2px solid #fff; border-bottom: 2px solid #808080; border-right: 2px solid #808080; box-shadow: inset 1px 1px 0 #dfdfdf; background: #c0c0c0; font-size: 11px; font-family: inherit; cursor: pointer; outline: 1px dotted #000; outline-offset: -4px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; }
-.card { padding: 0.75rem; border-top: 2px solid #dfdfdf; border-left: 2px solid #dfdfdf; border-bottom: 2px solid #000; border-right: 2px solid #000; box-shadow: inset 1px 1px 0 #fff, 1px 1px 0 #808080; background: #c0c0c0; }
-.card h3 { font-size: 13px; font-weight: bold; color: #000080; margin-bottom: 0.5rem; }
-.card p { font-size: 11px; color: #000; line-height: 1.6; }
-.status-bar { margin-top: 1.5rem; padding: 4px 8px; border-top: 2px solid #808080; border-left: 2px solid #808080; border-bottom: 2px solid #fff; border-right: 2px solid #fff; display: flex; gap: 1rem; font-size: 11px; }
-.taskbar { position: fixed; bottom: 0; left: 0; right: 0; background: #c0c0c0; border-top: 2px solid #fff; padding: 3px 6px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: bold; z-index: 100; }
-.start-btn { padding: 3px 8px; border-top: 2px solid #fff; border-left: 2px solid #fff; border-bottom: 2px solid #808080; border-right: 2px solid #808080; background: #c0c0c0; cursor: pointer; outline: 1px dotted #000; outline-offset: -4px; }
-.clock { margin-left: auto; border-top: 2px solid #808080; border-left: 2px solid #808080; border-bottom: 2px solid #fff; border-right: 2px solid #fff; padding: 2px 8px; font-size: 11px; }
-@media (max-width:768px) { .window { margin: 0 0.5rem; } }
-</style>
-</head>
-<body>
-<div class="desktop">
-    <a href="#" id="backLink" class="back">&larr; 返回首页</a>
-    <div class="window">
-        <div class="title-bar"><span>复古 Win95 风格展示</span><div class="ctrl"><button>&#95;</button><button>&#9633;</button><button>&#10005;</button></div></div>
-        <div class="menu"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>帮助(H)</span></div>
-        <div class="body">
-            <div class="label">— 09 · RETRO WINDOWS 95</div>
-            <h1>复古 Win95 设计</h1>
-            <div class="sub">3D凸起边框 · #c0c0c0灰面板 · 渐变标题栏 · 任务栏</div>
-            <div class="toolbar">
-                <button class="tb-btn">立体边框</button><button class="tb-btn">凹陷面板</button><button class="tb-btn">等宽字体</button><button class="tb-btn">高对比</button>
-            </div>
-            <div class="grid">
-                <div class="card"><h3>3D 凸起边框</h3><p>border-top/left亮色+border-bottom/right暗色模拟经典立体凸起，outset配合inset阴影。</p></div>
-                <div class="card"><h3>凹陷面板</h3><p>输入框/状态栏用凹入效果：亮色在下、暗色在上，配合inset阴影模拟被按入桌面。</p></div>
-                <div class="card"><h3>98 桌面底色</h3><p>经典#008080青绿色桌面，Windows 95/98最具标志性的视觉符号之一。</p></div>
-                <div class="card"><h3>线性渐变标题栏</h3><p>深蓝#000080到亮蓝#1084d0的渐变，模拟Win95活动窗口标题栏。</p></div>
-                <div class="card"><h3>点状聚焦框</h3><p>outline:1px dotted配合outline-offset实现Win95经典的虚线焦点指示器。</p></div>
-                <div class="card"><h3>MS Sans Serif</h3><p>使用MS Sans Serif/Segoe UI等系统字体回退栈，还原90s桌面应用原生字体。</p></div>
-            </div>
-            <div class="status-bar"><span>就绪</span><span>| NUM</span><span style="flex:1;"></span><span>2026-07-21</span></div>
-        </div>
-    </div>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,sans-serif;min-height:100vh;transition:background .3s,color .3s}.back{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-family:DM Mono,monospace;font-size:.7rem;letter-spacing:.1em;padding:2rem 0 0 2rem;opacity:.5;color:var(--text-color)}.back:hover{opacity:1}.container{max-width:1200px;margin:0 auto;padding:2rem}.label{font-family:DM Mono,monospace;font-size:.7rem;letter-spacing:.2em;margin-bottom:.5rem;opacity:.5;color:var(--text-color)}h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;margin-bottom:.3rem;color:var(--heading-color)}.sub{font-size:.85rem;margin-bottom:2rem;font-family:DM Mono,monospace;opacity:.4;color:var(--text-color)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}.card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--card-radius,10px);padding:1.5rem;box-shadow:var(--card-shadow);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-2px);box-shadow:var(--card-hover-shadow)}.card .num{font-family:DM Mono,monospace;font-size:.65rem;opacity:.3;letter-spacing:.15em;margin-bottom:.5rem}.card h3{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--heading-color)}.card p{font-size:.82rem;line-height:1.7;color:var(--text-color);opacity:.7}.palette{display:flex;gap:.75rem;margin-top:2rem;flex-wrap:wrap;align-items:flex-end}.palette .c{width:56px;height:56px;border-radius:0;border-top:2px solid #dfdfdf;border-left:2px solid #dfdfdf;border-right:2px solid #000000;border-bottom:2px solid #000000;box-shadow:inset 1px 1px 0 #ffffff}.palette .c-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}.palette .c-wrap span{font-size:.6rem;font-family:DM Mono,monospace;opacity:.55;text-align:center;line-height:1.3;white-space:nowrap}</style></head>
+<body class="theme-retro95">
+<a href="index.html" id="backLink" class="back">&#8592; 返回首页</a>
+<div class="container">
+<div class="label">— 09 · RETRO WINDOWS 95</div>
+<h1>复古 Win95 设计</h1>
+<div class="sub">3D凸起边框 · #c0c0c0灰面板 · 渐变标题栏 · 任务栏</div>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>3D凸起边框</h3><p>border-top/left亮色+border-bottom/right暗色模拟经典立体凸起，outset配合inset阴影实现2.5D效果。</p></div>
+<div class="card"><div class="num">02</div><h3>凹陷面板</h3><p>输入框/状态栏用凹入效果：亮色在下、暗色在上，配合inset阴影模拟被按入桌面的经典Win95风格。</p></div>
+<div class="card"><div class="num">03</div><h3>#008080桌面底色</h3><p>经典青绿色桌面背景，Windows 95/98最具标志性的视觉符号之一，90年代数字记忆。</p></div>
+<div class="card"><div class="num">04</div><h3>线性渐变标题栏</h3><p>深蓝#000080到亮蓝#1084d0的渐变，模拟Win95活动窗口标题栏的经典配色方案。</p></div>
+<div class="card"><div class="num">05</div><h3>点状聚焦框</h3><p>outline:1px dotted配合outline-offset实现Win95经典的虚线焦点指示器，键盘导航的标志。</p></div>
+<div class="card"><div class="num">06</div><h3>MS Sans Serif</h3><p>使用MS Sans Serif/Segoe UI等系统字体回退栈，还原90年代桌面应用原生字体的像素感。</p></div>
 </div>
-<div class="taskbar"><button class="start-btn"><span style="font-size:14px;">&#9728;</span> Start</button><span style="border:1px inset #808080;padding:1px 10px;font-weight:normal;">Win95 Style</span><span class="clock">14:30</span></div>
+<div class="palette">
+<div class="c-wrap"><div class="c" style="background:#008080" title="#008080"></div><span>#008080<br>桌面</span></div>
+<div class="c-wrap"><div class="c" style="background:#c0c0c0" title="#c0c0c0"></div><span>#c0c0c0<br>银灰</span></div>
+<div class="c-wrap"><div class="c" style="background:#000080" title="#000080"></div><span>#000080<br>深蓝</span></div>
+<div class="c-wrap"><div class="c" style="background:#dfdfdf" title="#dfdfdf"></div><span>#dfdfdf<br>亮灰</span></div>
+<div class="c-wrap"><div class="c" style="background:#000000" title="#000000"></div><span>#000000<br>黑色</span></div>
+</div>
+</div>
 
 <script>
-var p=new URLSearchParams(location.search).get('from');
-document.getElementById('backLink').href=p?'index.html?page='+p:'index.html';
+(function(){
+  var p=new URLSearchParams(location.search).get('from');
+  var link=document.getElementById('backLink');
+  if(p) link.href='index.html?page='+p;
+})();
 </script>
 </body>
 </html>

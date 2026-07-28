@@ -1,60 +1,42 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>玻璃拟态 — Glassmorphism</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0a0e27, #141a3a, #0d1228); color: #e8eaf0; min-height: 100vh; position: relative; overflow-x: hidden; }
-.scan { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px); pointer-events: none; z-index: 1; }
-.back { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: #5a6a8a; padding: 2rem 0 0 2rem; position: relative; z-index: 2; }
-.back:hover { color: #8a9aca; }
-.container { max-width: 1200px; margin: 0 auto; padding: 2rem; position: relative; z-index: 2; }
-.label { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; color: #5a6a8a; opacity: 1; margin-bottom: 0.5rem; }
-h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; background: linear-gradient(135deg, #dfff00, #2454ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.3rem; }
-.sub { font-size: 0.75rem; font-family: 'DM Mono', monospace; margin-bottom: 2rem; color: #5a6a8a; opacity: 0.6; }
-.g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-.card { background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; position: relative; overflow: hidden; }
-.card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 6px); pointer-events: none; mix-blend-mode: overlay; }
-.card .badge { display: inline-block; background: rgba(255,255,255,0.08); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.15); padding: 0.3rem 0.8rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; color: #dfff00; }
-.card h3 { font-size: 1.1rem; font-weight: 700; margin: 0.75rem 0 0.5rem; }
-.card p { font-size: 0.8rem; color: #8a9ab8; line-height: 1.6; }
-.card .line { width: 100%; height: 2px; background: linear-gradient(90deg, #dfff00, #2454ff); margin: 0.75rem 0; }
-.swatches { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
-.swatch { width: 56px; height: 56px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-family: 'DM Mono', monospace; color: rgba(255,255,255,0.5); }
-</style>
-</head>
-<body>
-<div class="scan"></div>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 
-<a href="#" id="backLink" class="back">← 返回首页</a>
-
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,sans-serif;min-height:100vh;transition:background .3s,color .3s}.back{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-family:DM Mono,monospace;font-size:.7rem;letter-spacing:.1em;padding:2rem 0 0 2rem;opacity:.5;color:var(--text-color)}.back:hover{opacity:1}.container{max-width:1200px;margin:0 auto;padding:2rem}.label{font-family:DM Mono,monospace;font-size:.7rem;letter-spacing:.2em;margin-bottom:.5rem;opacity:.5;color:var(--text-color)}h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;margin-bottom:.3rem;color:var(--heading-color)}.sub{font-size:.85rem;margin-bottom:2rem;font-family:DM Mono,monospace;opacity:.4;color:var(--text-color)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}.card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--card-radius,10px);padding:1.5rem;box-shadow:var(--card-shadow);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-2px);box-shadow:var(--card-hover-shadow)}.card .num{font-family:DM Mono,monospace;font-size:.65rem;opacity:.3;letter-spacing:.15em;margin-bottom:.5rem}.card h3{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--heading-color)}.card p{font-size:.82rem;line-height:1.7;color:var(--text-color);opacity:.7}.palette{display:flex;gap:.75rem;margin-top:2rem;flex-wrap:wrap;align-items:flex-end}.palette .c{width:56px;height:56px;border-radius:12px;border:1px solid var(--border-color);backdrop-filter:blur(10px)}.palette .c-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}.palette .c-wrap span{font-size:.6rem;font-family:DM Mono,monospace;opacity:.55;text-align:center;line-height:1.3;white-space:nowrap}</style></head>
+<body class="theme-glass">
+<a href="index.html" id="backLink" class="back">&#8592; 返回首页</a>
 <div class="container">
-    <div class="label">— 05 · GLASSMORPHISM + RETROFUTURISM</div>
-    <h1>玻璃拟态</h1>
-    <div class="sub">扫描线 · 毛玻璃 · 酸黄×深蓝 · 80s赛博美学</div>
-    <div class="g-grid">
-        <div class="card"><div class="badge">✦ RETRO</div><h3>扫描线覆盖层</h3><div class="line"></div><p>repeating-linear-gradient 配合 mix-blend-mode: overlay，模拟 CRT 屏幕质感。</p></div>
-        <div class="card"><div class="badge">✦ GLASS</div><h3>模糊玻璃徽章</h3><div class="line"></div><p>backdrop-filter: blur 实现玻璃质感，层层叠加营造通透感。</p></div>
-        <div class="card"><div class="badge">✦ NEON</div><h3>酸黄 × 深蓝</h3><div class="line"></div><p>#dfff00 与 #2454ff 的高对比搭配，80s 赛博美学核心配色。</p></div>
-        <div class="card"><div class="badge">✦ DEPTH</div><h3>多层叠加</h3><div class="line"></div><p>背景渐变 + 扫描线 + 玻璃卡片 + 徽章模糊，构建丰富纵深感。</p></div>
-        <div class="card"><div class="badge">✦ BLEND</div><h3>混合模式</h3><div class="line"></div><p>mix-blend-mode: overlay 将扫描线纹理融入底层色彩。</p></div>
-        <div class="card"><div class="badge">✦ FUTURE</div><h3>赛博美学</h3><div class="line"></div><p>深色空间背景 + 霓虹点缀 + 玻璃通透感，80s电子美学。</p></div>
-    </div>
-    <div class="swatches">
-        <div class="swatch" style="background:#dfff00;color:#111;">酸黄</div>
-        <div class="swatch" style="background:#2454ff;">深蓝</div>
-        <div class="swatch">模糊</div>
-        <div class="swatch" style="background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.05) 2px,rgba(255,255,255,0.05) 4px);">扫描</div>
-        <div class="swatch" style="background:rgba(255,255,255,0.1); backdrop-filter:blur(20px);">玻璃</div>
-    </div>
+<div class="label">— 05 · GLASSMORPHISM + RETROFUTURISM</div>
+<h1>玻璃拟态</h1>
+<div class="sub">扫描线 · 毛玻璃 · 酸黄×深蓝 · 80s赛博美学</div>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>扫描线覆盖层</h3><p>repeating-linear-gradient配合mix-blend-mode:overlay，模拟CRT屏幕的经典扫描线纹理质感。</p></div>
+<div class="card"><div class="num">02</div><h3>模糊玻璃徽章</h3><p>backdrop-filter:blur(16px)实现玻璃质感，层层叠加营造通透的纵深感，半透明视觉语言。</p></div>
+<div class="card"><div class="num">03</div><h3>酸黄×深蓝</h3><p>#dfff00与#2454ff的高对比搭配，80s赛博美学核心配色——冷暖两极碰撞产生视觉张力。</p></div>
+<div class="card"><div class="num">04</div><h3>多层叠加</h3><p>背景渐变+扫描线+玻璃卡片+徽章模糊，构建丰富的纵深感，每一层都通透而独立。</p></div>
+<div class="card"><div class="num">05</div><h3>混合模式</h3><p>mix-blend-mode:overlay将扫描线纹理融入底层色彩，模拟模拟信号叠加的独特视觉。</p></div>
+<div class="card"><div class="num">06</div><h3>赛博美学</h3><p>深色空间背景+霓虹点缀+玻璃通透感，致敬80年代电子/赛博朋克视觉文化。</p></div>
+</div>
+<div class="palette">
+<div class="c-wrap"><div class="c" style="background:#0a0e27" title="#0a0e27"></div><span>#0a0e27<br>深蓝底</span></div>
+<div class="c-wrap"><div class="c" style="background:#dfff00" title="#dfff00"></div><span>#dfff00<br>酸黄</span></div>
+<div class="c-wrap"><div class="c" style="background:#2454ff" title="#2454ff"></div><span>#2454ff<br>深蓝</span></div>
+<div class="c-wrap"><div class="c" style="background:#141a3a" title="#141a3a"></div><span>#141a3a<br>紫蓝</span></div>
+<div class="c-wrap"><div class="c" style="background:#e8eaf0" title="#e8eaf0"></div><span>#e8eaf0<br>文字白</span></div>
+</div>
 </div>
 
 <script>
-var p=new URLSearchParams(location.search).get('from');
-document.getElementById('backLink').href=p?'index.html?page='+p:'index.html';
+(function(){
+  var p=new URLSearchParams(location.search).get('from');
+  var link=document.getElementById('backLink');
+  if(p) link.href='index.html?page='+p;
+})();
 </script>
 </body>
 </html>

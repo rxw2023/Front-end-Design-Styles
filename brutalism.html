@@ -1,90 +1,42 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>新粗野主义 — Neo-Brutalism</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-    font-family: 'DM Mono', monospace;
-    background: #f5f3ee;
-    background-image: radial-gradient(circle, #d4d0c8 1px, transparent 1px);
-    background-size: 20px 20px;
-    text-transform: uppercase;
-    min-height: 100vh;
-    color: #111;
-}
-.back { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; font-size: 0.7rem; letter-spacing: 0.1em; color: #111; opacity: 0.5; padding: 2rem 0 0 2rem; }
-.back:hover { opacity: 1; }
-.container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-.label { font-size: 0.7rem; font-family: 'DM Mono', monospace; letter-spacing: 0.2em; color: #888; opacity: 1 !important; margin-bottom: 0.5rem; }
-h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; color: #111; margin-bottom: 0.3rem; letter-spacing: -0.02em; }
-.sub { font-size: 0.75rem; margin-bottom: 2rem; font-family: 'DM Mono', monospace; opacity: 0.5; color: #666; text-transform: none; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-.card { background: #fff; border: 3px solid #111; box-shadow: 6px 6px 0 #111; padding: 1.5rem; transition: 0.15s; text-transform: none; }
-.card:hover { box-shadow: 8px 8px 0 #111; transform: translate(-2px, -2px); }
-.card .num { font-size: 0.7rem; color: #888; letter-spacing: 0.1em; text-transform: uppercase; }
-.card h3 { font-size: 1.1rem; margin: 0.5rem 0; text-transform: uppercase; }
-.card p { font-size: 0.7rem; color: #555; line-height: 1.6; text-transform: none; }
-.card .tag { display: inline-block; background: #111; color: #fff; font-size: 0.6rem; padding: 0.2rem 0.6rem; margin-top: 0.75rem; letter-spacing: 0.1em; }
-.card.featured { background: #111; color: #fff; }
-.card.featured p { color: #aaa; }
-.card.featured .tag { background: #fff; color: #111; }
-</style>
-</head>
-<body>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 
-<a href="#" id="backLink" class="back">← 返回首页</a>
-
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,sans-serif;min-height:100vh;transition:background .3s,color .3s}.back{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-family:DM Mono,monospace;font-size:.7rem;letter-spacing:.1em;padding:2rem 0 0 2rem;opacity:.5;color:var(--text-color)}.back:hover{opacity:1}.container{max-width:1200px;margin:0 auto;padding:2rem}.label{font-family:DM Mono,monospace;font-size:.7rem;letter-spacing:.2em;margin-bottom:.5rem;opacity:.5;color:var(--text-color)}h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;margin-bottom:.3rem;color:var(--heading-color)}.sub{font-size:.85rem;margin-bottom:2rem;font-family:DM Mono,monospace;opacity:.4;color:var(--text-color)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}.card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--card-radius,10px);padding:1.5rem;box-shadow:var(--card-shadow);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-2px);box-shadow:var(--card-hover-shadow)}.card .num{font-family:DM Mono,monospace;font-size:.65rem;opacity:.3;letter-spacing:.15em;margin-bottom:.5rem}.card h3{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--heading-color)}.card p{font-size:.82rem;line-height:1.7;color:var(--text-color);opacity:.7}.palette{display:flex;gap:.75rem;margin-top:2rem;flex-wrap:wrap;align-items:flex-end}.palette .c{width:56px;height:56px;border:3px solid var(--border-color);box-shadow:3px 3px 0 #111111}.palette .c-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}.palette .c-wrap span{font-size:.6rem;font-family:DM Mono,monospace;opacity:.55;text-align:center;line-height:1.3;white-space:nowrap}</style></head>
+<body class="theme-brutalism">
+<a href="index.html" id="backLink" class="back">&#8592; 返回首页</a>
 <div class="container">
-    <div class="label">— 01 · NEO-BRUTALISM</div>
-    <h1>新粗野主义</h1>
-    <div class="sub">粗边框 · 点阵背景 · 无圆角 · 大写等宽 · 实验编号</div>
-    <div class="grid">
-        <div class="card featured">
-            <div class="num">01</div>
-            <h3>粗边框 · 直角 · 点阵</h3>
-            <p>明确的粗边框分割线、原始网格背景、无圆角的块状布局。使用 radial-gradient 实现点阵纹理，配合卡片阴影强化物理感和未完成感。</p>
-            <span class="tag">实验性</span>
-        </div>
-        <div class="card">
-            <div class="num">02</div>
-            <h3>大写等宽标签</h3>
-            <p>DM Mono 等宽字体配合 text-transform: uppercase，营造工业/技术文档的粗粝气质。</p>
-            <span class="tag">排版</span>
-        </div>
-        <div class="card">
-            <div class="num">03</div>
-            <h3>点阵网格背景</h3>
-            <p>radial-gradient(circle, #d4d0c8 1px, transparent 1px) 以 background-size: 20px 控制密度。</p>
-            <span class="tag">纹理</span>
-        </div>
-        <div class="card">
-            <div class="num">04</div>
-            <h3>卡片无圆角布局</h3>
-            <p>border-radius: 0，直来直去的块状布局，拒绝一切柔化。</p>
-            <span class="tag">布局</span>
-        </div>
-        <div class="card">
-            <div class="num">05</div>
-            <h3>实验编号系统</h3>
-            <p>EXP. 01 命名体系强调「未完成 / 实验性」的粗粝感，赋予每个模块独特的编号身份。</p>
-            <span class="tag">编号</span>
-        </div>
-        <div class="card">
-            <div class="num">06</div>
-            <h3>border阴影分割</h3>
-            <p>使用明确的粗边框和硬阴影替代柔和分隔，视觉上更直接、更强烈。</p>
-            <span class="tag">分割</span>
-        </div>
-    </div>
+<div class="label">— 01 · NEO-BRUTALISM</div>
+<h1>新粗野主义</h1>
+<div class="sub">粗边框 · 点阵背景 · 无圆角 · 大写等宽 · 实验编号</div>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>粗边框 · 直角 · 点阵</h3><p>明确的粗边框分割线(border:3px solid #111111)、原始网格背景、无圆角的块状布局，搭配硬阴影偏移强化物理感。</p></div>
+<div class="card"><div class="num">02</div><h3>大写等宽标签</h3><p>DM Mono等宽字体配合text-transform:uppercase，营造工业/技术文档的粗粝气质，拒绝精致化。</p></div>
+<div class="card"><div class="num">03</div><h3>点阵网格背景</h3><p>radial-gradient(circle,#d4d0c8 1px,transparent 1px)以background-size:20px控制密度，还原纸面网点质感。</p></div>
+<div class="card"><div class="num">04</div><h3>卡片无圆角布局</h3><p>border-radius:0，直来直去的块状布局，拒绝一切柔化。卡片用明确的粗边框和硬阴影替代柔和分隔。</p></div>
+<div class="card"><div class="num">05</div><h3>实验编号系统</h3><p>EXP.01命名体系强调「未完成/实验性」的粗粝感，赋予每个模块独特的编号身份。</p></div>
+<div class="card"><div class="num">06</div><h3>硬阴影偏移</h3><p>box-shadow:6px 6px 0 #111不模糊硬阴影，hover时偏移增大制造前推感，视觉冲击力直接强烈。</p></div>
+</div>
+<div class="palette">
+<div class="c-wrap"><div class="c" style="background:#f5f3ee" title="#f5f3ee"></div><span>#f5f3ee<br>底色</span></div>
+<div class="c-wrap"><div class="c" style="background:#111111" title="#111111"></div><span>#111111<br>墨黑</span></div>
+<div class="c-wrap"><div class="c" style="background:#ffffff" title="#ffffff"></div><span>#ffffff<br>白</span></div>
+<div class="c-wrap"><div class="c" style="background:#d4d0c8" title="#d4d0c8"></div><span>#d4d0c8<br>点阵</span></div>
+<div class="c-wrap"><div class="c" style="background:#888888" title="#888888"></div><span>#888888<br>标签灰</span></div>
+</div>
 </div>
 
 <script>
-var p=new URLSearchParams(location.search).get('from');
-document.getElementById('backLink').href=p?'index.html?page='+p:'index.html';
+(function(){
+  var p=new URLSearchParams(location.search).get('from');
+  var link=document.getElementById('backLink');
+  if(p) link.href='index.html?page='+p;
+})();
 </script>
 </body>
 </html>

@@ -1,7 +1,10 @@
 # 前端设计主义展示 —— 50 种设计风格总览
 
 > 参考 [UI UX Pro Max Skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 通用风格列表扩充
+
 > [国外地址](https://front-end-design-styles.1276430450.workers.dev/)
+
+> **🎨 每个风格详情页均包含可视化的颜色配号（Color Palette）展示区域**，以彩色色块 + Hex 色号的形式呈现该风格的核心色谱，方便直接取用。
 ---
 
 ## 1. 新粗野主义 (Neo-Brutalism)

@@ -1,84 +1,43 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>体素美学 — Voxel Aesthetic</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Press Start 2P', monospace; background: #3d3d3d; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 16px 16px; color: #c8c0a8; image-rendering: pixelated; min-height: 100vh; }
-.back { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; font-size: 0.4rem; letter-spacing: 0.1em; color: #6d6d6d; padding: 2rem 0 0 2rem; }
-.back:hover { color: #C4A87C; }
-.container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-.label { font-size: 0.45rem; letter-spacing: 0.2em; color: #8a7a6a; opacity: 1; margin-bottom: 0.5rem; }
-h1 { font-size: clamp(0.9rem, 3vw, 1.5rem); font-weight: 400; color: #87CEEB; margin-bottom: 0.3rem; text-shadow: 3px 3px 0 #2B2B2B; }
-.sub { font-size: 0.4rem; font-family: 'Press Start 2P', monospace; margin-bottom: 2rem; color: #8a7a6a; opacity: 0.6; }
-.inv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #2B2B2B; padding: 8px; max-width: 320px; border: 3px solid #555; box-shadow: inset 0 -3px 0 #1a1a1a, inset 0 3px 0 #6d6d6d; }
-.inv-slot { aspect-ratio: 1; background: #3d3d3d; border: 2px solid #555; box-shadow: inset 0 -2px 0 #2B2B2B, inset 0 2px 0 #6d6d6d; display: flex; align-items: center; justify-content: center; font-size: 0.45rem; color: #6d6d6d; }
-.inv-slot.filled { background: #4a4a4a; border-color: #7B8F3A; box-shadow: inset 0 -2px 0 #2B2B2B, inset 0 2px 0 #7B8F3A; color: #7B8F3A; }
-.stat-bar { display: flex; align-items: center; gap: 6px; margin-top: 0.5rem; font-size: 0.35rem; }
-.stat-bar .bar-bg { flex: 1; height: 8px; background: #2B2B2B; border: 1px solid #555; box-shadow: inset 0 1px 0 #1a1a1a; }
-.stat-bar .bar-fill { height: 100%; background: #7B8F3A; }
-.stat-bar .bar-fill.hp { background: #C4A87C; width: 45%; }
-.stat-bar .bar-fill.exp { background: #3F76B4; width: 80%; }
-.v-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; margin-top: 1.5rem; }
-.card { background: #4a4a4a; border: 2px solid #6d6d6d; box-shadow: inset 0 -4px 0 #2B2B2B, 4px 4px 0 #2B2B2B; padding: 1rem; }
-.card h3 { font-size: 0.45rem; color: #C4A87C; margin-bottom: 0.5rem; line-height: 1.5; }
-.card p { font-size: 0.35rem; color: #8a7a6a; font-family: 'DM Mono', monospace; line-height: 1.8; }
-.pixel-btn { display: inline-block; background: #6d6d6d; border: none; border-bottom: 4px solid #3d3d3d; border-right: 2px solid #3d3d3d; color: #e8e0d0; font-family: 'Press Start 2P', monospace; font-size: 0.4rem; padding: 0.5rem 1rem; cursor: pointer; margin-top: 1rem; image-rendering: pixelated; }
-.pixel-btn:active { border-bottom-width: 1px; transform: translateY(3px); }
-.palette { display: flex; gap: 4px; margin-top: 1.5rem; flex-wrap: wrap; }
-.pixel { width: 28px; height: 28px; border: 1px solid #555; box-shadow: inset 0 -2px 0 #2B2B2B; }
-</style>
-</head>
-<body>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 
-<a href="#" id="backLink" class="back">← 返回首页</a>
-
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,sans-serif;min-height:100vh;transition:background .3s,color .3s}.back{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-family:DM Mono,monospace;font-size:.7rem;letter-spacing:.1em;padding:2rem 0 0 2rem;opacity:.5;color:var(--text-color)}.back:hover{opacity:1}.container{max-width:1200px;margin:0 auto;padding:2rem}.label{font-family:DM Mono,monospace;font-size:.7rem;letter-spacing:.2em;margin-bottom:.5rem;opacity:.5;color:var(--text-color)}h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;margin-bottom:.3rem;color:var(--heading-color)}.sub{font-size:.85rem;margin-bottom:2rem;font-family:DM Mono,monospace;opacity:.4;color:var(--text-color)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}.card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--card-radius,10px);padding:1.5rem;box-shadow:var(--card-shadow);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-2px);box-shadow:var(--card-hover-shadow)}.card .num{font-family:DM Mono,monospace;font-size:.65rem;opacity:.3;letter-spacing:.15em;margin-bottom:.5rem}.card h3{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--heading-color)}.card p{font-size:.82rem;line-height:1.7;color:var(--text-color);opacity:.7}.palette{display:flex;gap:.75rem;margin-top:2rem;flex-wrap:wrap;align-items:flex-end}.palette .c{width:56px;height:56px;border-radius:0;border:2px solid #555;box-shadow:inset 0 -3px 0 #2B2B2B}.palette .c-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}.palette .c-wrap span{font-size:.6rem;font-family:DM Mono,monospace;opacity:.55;text-align:center;line-height:1.3;white-space:nowrap}</style></head>
+<body class="theme-voxel">
+<a href="index.html" id="backLink" class="back">&#8592; 返回首页</a>
 <div class="container">
-    <div class="label">— 06 · VOXEL AESTHETIC</div>
-    <h1>体素美学</h1>
-    <div class="sub">像素化 · 立体方块 · 物品栏网格 · 大地色色谱</div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
-        <div class="inv-grid">
-            <div class="inv-slot"></div><div class="inv-slot filled">◆</div><div class="inv-slot"></div><div class="inv-slot"></div>
-            <div class="inv-slot"></div><div class="inv-slot filled">◈</div><div class="inv-slot"></div><div class="inv-slot"></div>
-            <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot filled">■</div><div class="inv-slot"></div>
-            <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot filled">▲</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:0.75rem;justify-content:center;">
-            <div><div style="font-size:0.35rem;margin-bottom:0.25rem;">HP</div><div class="stat-bar"><div class="bar-bg"><div class="bar-fill hp"></div></div><span>45%</span></div></div>
-            <div><div style="font-size:0.35rem;margin-bottom:0.25rem;">EXP</div><div class="stat-bar"><div class="bar-bg"><div class="bar-fill exp"></div></div><span>80%</span></div></div>
-            <div><div style="font-size:0.35rem;margin-bottom:0.25rem;">STAMINA</div><div class="stat-bar"><div class="bar-bg"><div class="bar-fill" style="width:30%;background:#C4A87C;"></div></div><span>30%</span></div></div>
-        </div>
-    </div>
-
-    <div class="v-grid">
-        <div class="card"><h3>像素主义</h3><p>image-rendering: pixelated · 0圆角 · 0过渡区 · 立体凸起/凹陷边框</p></div>
-        <div class="card"><h3>游戏界面</h3><p>物品栏网格 · 石头按钮 · HP经验条 · 页面即游戏内界面</p></div>
-        <div class="card"><h3>大地色谱</h3><p>草绿 #7B8F3A · 泥土棕 #8B6B3D · 石头灰 #6D6D6D · 橡木黄 #C4A87C</p></div>
-        <div class="card"><h3>方块空间</h3><p>16x16隐式网格 · 垒砌感排列 · aspect-ratio:1方形容器</p></div>
-        <div class="card"><h3>低分辨率怀旧</h3><p>无抗锯齿 · 无阴影模糊 · steps()帧动画 · 8-bit色板</p></div>
-        <div class="card"><h3>纯色平涂</h3><p>无渐变 · 模拟低色深渲染 · 控制在游戏原始材质范围</p></div>
-    </div>
-
-    <div class="palette">
-        <div class="pixel" style="background:#7B8F3A" title="草绿"></div>
-        <div class="pixel" style="background:#8B6B3D" title="泥土棕"></div>
-        <div class="pixel" style="background:#6D6D6D" title="石头灰"></div>
-        <div class="pixel" style="background:#C4A87C" title="橡木黄"></div>
-        <div class="pixel" style="background:#87CEEB" title="天空蓝"></div>
-        <div class="pixel" style="background:#3F76B4" title="水蓝"></div>
-    </div>
-
-    <button class="pixel-btn">[ 石头按钮 ]</button>
+<div class="label">— 06 · VOXEL AESTHETIC</div>
+<h1>体素美学</h1>
+<div class="sub">像素化 · 立体方块 · 物品栏网格 · 大地色色谱</div>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>像素主义</h3><p>image-rendering:pixelated强制像素化渲染，0圆角、0过渡区，立体凸起/凹陷边框模拟方块阴影面。</p></div>
+<div class="card"><div class="num">02</div><h3>游戏界面化</h3><p>物品栏网格+石头按钮+HP/经验条指示器，页面即游戏内界面，致敬经典8-bit RPG。</p></div>
+<div class="card"><div class="num">03</div><h3>大地色谱</h3><p>草绿#7B8F3A+泥土棕#8B6B3D+石头灰#6D6D6D+橡木黄#C4A87C，控制在游戏地形颜色范围。</p></div>
+<div class="card"><div class="num">04</div><h3>16×16隐式网格</h3><p>仿chunk渲染单位的方块空间感，aspect-ratio:1方形容器，垒砌感排列如Minecraft地形。</p></div>
+<div class="card"><div class="num">05</div><h3>低分辨率怀旧</h3><p>无抗锯齿、无阴影模糊、steps()帧动画、8-bit色板，还原90年代游戏机的视觉记忆。</p></div>
+<div class="card"><div class="num">06</div><h3>纯色平涂</h3><p>无渐变，模拟低色深渲染，严格控制在游戏原始材质配色范围内，拒绝任何柔滑效果。</p></div>
+</div>
+<div class="palette">
+<div class="c-wrap"><div class="c" style="background:#7B8F3A" title="#7B8F3A"></div><span>#7B8F3A<br>草绿</span></div>
+<div class="c-wrap"><div class="c" style="background:#8B6B3D" title="#8B6B3D"></div><span>#8B6B3D<br>泥土棕</span></div>
+<div class="c-wrap"><div class="c" style="background:#6D6D6D" title="#6D6D6D"></div><span>#6D6D6D<br>石头灰</span></div>
+<div class="c-wrap"><div class="c" style="background:#C4A87C" title="#C4A87C"></div><span>#C4A87C<br>橡木黄</span></div>
+<div class="c-wrap"><div class="c" style="background:#87CEEB" title="#87CEEB"></div><span>#87CEEB<br>天空蓝</span></div>
+<div class="c-wrap"><div class="c" style="background:#3F76B4" title="#3F76B4"></div><span>#3F76B4<br>水蓝</span></div>
+</div>
 </div>
 
 <script>
-var p=new URLSearchParams(location.search).get('from');
-document.getElementById('backLink').href=p?'index.html?page='+p:'index.html';
+(function(){
+  var p=new URLSearchParams(location.search).get('from');
+  var link=document.getElementById('backLink');
+  if(p) link.href='index.html?page='+p;
+})();
 </script>
 </body>
 </html>
